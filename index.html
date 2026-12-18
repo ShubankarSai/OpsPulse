@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpsPulse • Morning review</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body><header><nav><b><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#57e0bb"/><path d="M4 17h6l4-10 5 18 3-8h6" fill="none" stroke="#102b35" stroke-width="2.5"/></svg>OpsPulse</b> <span>Operations / Morning review</span><a href="#quality">Data notes ↘</a></nav></header>
+<main><section><div><small>SERVICE OPERATIONS</small><h1>Morning review</h1></div>
+<form><label>Service<select id="service"><option value="">All services</option></select></label>
+<label>From<input type="date" id="from"></label><label>Through<input type="date" id="to"></label><button type="button" id="reset">Reset</button></form></section>
+<p id="message" role="status">Loading usage…</p>
+<div id="results" hidden>
+<div id="cards"></div>
+<div class="split"><article><section><h2>Daily trend</h2><select aria-label="Chart metric" id="metric"><option value="rate">Error rate</option><option value="requests">Requests</option><option value="errors">Errors</option></select></section>
+<div id="plot"></div><div id="readout" aria-live="polite"></div></article>
+<aside id="focus"></aside></div>
+<article><section><h2>Service breakdown</h2><input id="search" type="search" placeholder="Search table…" aria-label="Search service table"></section>
+<div class="scroll"><table><thead><tr><th>Service</th><th>Requests</th><th>Errors</th><th>Error rate</th><th>7d change ↓</th><th>Peak daily p95</th><th>Known cost</th></tr></thead><tbody></tbody></table></div>
+<footer>Change compares the final two full weeks in the selection, in percentage points. A dash means insufficient data.</footer></article></div>
+<details id="quality"><summary>Data notes · October 2026 · 239 of 240 service days reported</summary>
+<p>Removed an exact payments-api repeat on Oct 12. On Oct 19, kept the usual lowercase payments-api record and set aside a conflicting Payments-API row. Web-gateway has no reading that day. Totals include observed data only.</p>
+<p>Missing p95 values for media-resize (Oct 5) and auth-api (Oct 15) are skipped. Peak is the highest reported daily p95. Search’s negative Oct 9 cost may be a credit and is excluded from known cost pending confirmation. * marks incomplete cost coverage.</p></details>
+</main></body></html>

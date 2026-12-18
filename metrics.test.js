@@ -1,0 +1,41 @@
+const test=require('node:test')
+const assert=require('node:assert/strict')
+const {dashboard,summary,clean}=require('./metrics')
+test('source reconciliation and totals',()=>{
+  const d=dashboard()
+  assert.equal(d.services.length,8)
+  assert.equal(d.total.count,239)
+  assert.equal(d.total.requests,44229319)
+  assert.equal(d.total.errors,167518)
+  assert.equal(d.total.priced,238)
+})
+test('deduplicate and keep unknown cost and latency missing',()=>{
+  const r={service:' X ',date:'2026-10-01',cost_usd:-3,p95_ms:null,requests:0,errors:0}
+  const a=clean([r,r])
+  assert.equal(a.length,1)
+  assert.equal(a[0].service,'x')
+  for(const key of ['peak','cost','rate'])assert.equal(summary(a)[key],null)
+})
+test('weighted rate',()=>assert.equal(summary([{requests:10,errors:1},{requests:90,errors:0}]).rate,1))
+test('missing day is not a zero',()=>{
+  const d=dashboard('web-gateway','2026-10-17','2026-10-30')
+  assert.equal(d.trend[2].requests,null)
+  assert.equal(d.table[0].delta,null)
+})
+test('weekly signal and date boundaries',()=>{
+  const d=dashboard().table[0]
+  assert.equal(d.name,'search')
+  assert.equal(d.recent.errors,42156)
+  assert.equal(d.delta.toFixed(2),'1.85')
+  assert.equal(dashboard('search','2026-10-30').total.count,1)
+})
+test('HTTP filters, invalid inputs and frontend',async t=>{
+  const server=require('./server').listen(0,'127.0.0.1')
+  await new Promise(resolve=>server.once('listening',resolve))
+  t.after(()=>server.close())
+  const get=path=>fetch('http://127.0.0.1:'+server.address().port+path)
+  assert.equal((await get('/api/dashboard?service=unknown')).status,400)
+  assert.equal((await get('/api/dashboard?from=2026-10-22&to=2026-10-02')).status,400)
+  assert.equal((await (await get('/api/dashboard?service=search')).json()).total.errors,79002)
+  for(const path of ['/','/app.js','/style.css'])assert.equal((await get(path)).status,200)
+})
