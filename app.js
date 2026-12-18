@@ -91,7 +91,7 @@ function plot(){
   show(points.at(-1))
 }
 $('form').onchange=()=>{$('#search').value='';load()}
-$('#reset').onclick=()=>{$('form').reset();$('#metric').selectedIndex=0;select('')}
+$('#reset').onclick=()=>{HTMLFormElement.prototype.reset.call($('form'));$('#metric').selectedIndex=0;select('')}
 $('#search').oninput=breakdown
 $('#metric').onchange=plot
 load()
